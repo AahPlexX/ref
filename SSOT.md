@@ -96,3 +96,11 @@ Before any feature, layout, or route is considered complete under this SSOT, it 
 3. Viewport Parity Gate: Manual or automated layout inspection across $320\text{px}$, $768\text{px}$, $1280\text{px}$, and $2560\text{px}$ widths confirms zero horizontal overflow, zero truncated critical disclosures, and identical capability to read terms, copy codes, and trigger outbound links.
 4. Compliance & Link Gate: Every view featuring an incentivized link displays clear above-the-fold disclosure text and applies rel="sponsored noopener" to all monetized outbound anchors.
 5. Search & Render Gate: View-source inspection of built routes confirms full semantic HTML presence prior to client JS execution, unique <title> and <meta name="description"> tags, self-referencing <link rel="canonical">, valid JSON-LD syntax, and zero layout shift during hydration.
+
+---
+
+## Owner Amendments
+
+Amendments recorded after the blueprint above was adopted. The blueprint text above is unchanged; where an amendment and the blueprint differ, the amendment governs.
+
+- **2026-12-24 — Package manager: pnpm, not npm.** All installs, scripts, CI steps, and lockfile operations for this project use pnpm (`pnpm-lock.yaml`). Do not use npm or yarn, and do not commit `package-lock.json` or `yarn.lock`. The exact pnpm version is pinned via the `packageManager` field when the project is scaffolded.
