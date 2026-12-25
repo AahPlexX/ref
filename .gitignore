@@ -1,0 +1,12 @@
+node_modules
+dist
+.ssr
+.env
+.env.*
+!.env.example
+*.local
+package-lock.json
+yarn.lock
+*.log
+*.tsbuildinfo
+.DS_Store

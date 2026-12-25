@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Semantic design tokens. Colours are HSL channel triplets consumed through
+ * Tailwind (see tailwind.config.ts); components never reference raw values.
+ * Light and dark schemes define the same token set, so hierarchy is identical.
+ */
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    /* Fluid type scale: no breakpoints, bounded at both ends. */
+    --step--1: clamp(0.8125rem, 0.79rem + 0.12vi, 0.875rem);
+    --step-0: clamp(1rem, 0.96rem + 0.18vi, 1.125rem);
+    --step-1: clamp(1.125rem, 1.06rem + 0.32vi, 1.375rem);
+    --step-2: clamp(1.375rem, 1.24rem + 0.66vi, 1.875rem);
+    --step-3: clamp(1.75rem, 1.5rem + 1.25vi, 2.75rem);
+
+    /* Fluid spacing scale. */
+    --space-xs: clamp(0.5rem, 0.45rem + 0.25vi, 0.75rem);
+    --space-sm: clamp(0.75rem, 0.66rem + 0.45vi, 1.125rem);
+    --space-md: clamp(1rem, 0.82rem + 0.9vi, 1.75rem);
+    --space-lg: clamp(1.5rem, 1.14rem + 1.8vi, 3rem);
+    --space-xl: clamp(2.25rem, 1.6rem + 3.2vi, 5rem);
+
+    --radius: 0.625rem;
+
+    --background: 210 20% 98%;
+    --surface: 0 0% 100%;
+    --surface-muted: 214 24% 94%;
+    --foreground: 222 47% 11%;
+    --muted-foreground: 215 22% 32%;
+    --border: 214 20% 82%;
+    --border-strong: 215 16% 45%;
+    --ring: 221 83% 45%;
+    --link: 221 83% 38%;
+    --action: 221 83% 40%;
+    --action-hover: 221 83% 32%;
+    --action-foreground: 0 0% 100%;
+    --verified: 152 70% 20%;
+    --verified-surface: 145 60% 93%;
+    --conditional: 28 85% 24%;
+    --conditional-surface: 45 95% 88%;
+    --inactive: 215 22% 30%;
+    --inactive-surface: 214 20% 90%;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: 222 40% 7%;
+      --surface: 222 32% 11%;
+      --surface-muted: 222 26% 15%;
+      --foreground: 210 30% 96%;
+      --muted-foreground: 215 20% 74%;
+      --border: 217 20% 26%;
+      --border-strong: 215 16% 56%;
+      --ring: 213 94% 70%;
+      --link: 213 94% 74%;
+      --action: 213 94% 70%;
+      --action-hover: 213 94% 78%;
+      --action-foreground: 222 47% 9%;
+      --verified: 145 60% 72%;
+      --verified-surface: 150 40% 13%;
+      --conditional: 43 90% 70%;
+      --conditional-surface: 32 50% 14%;
+      --inactive: 215 20% 74%;
+      --inactive-surface: 217 20% 18%;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --muted-foreground: var(--foreground);
+      --border: var(--foreground);
+      --border-strong: var(--foreground);
+    }
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: var(--space-lg);
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: hsl(var(--action) / 0.25);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page gutter and maximum measure; fluid at every width. */
+  .page-container {
+    width: 100%;
+    max-width: 100rem;
+    margin-inline: auto;
+    padding-inline: var(--space-md);
+  }
+
+  /* Intrinsic grid: as many columns as fit, never narrower than a card can read. */
+  .offer-grid {
+    display: grid;
+    gap: var(--space-md);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  }
+
+  /* Tabular figures for amounts, dates, timeframes and codes. */
+  .numeric {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+
+  /* Minimum 44 by 44 CSS pixel hit area for every interactive control. */
+  .touch-target {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
